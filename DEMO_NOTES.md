@@ -25,9 +25,9 @@ Tap Start Call, wait for the greeting, then speak these lines in order. Speak sl
 2. Dr Sharma se subah 10 baje.
 3. Mera naam Rahul hai number 98765 43210.
 4. Haan sahi hai.
-5. When the agent says Booking verified and reads out the booking id, tap End Call right away. Do not speak again after Booking verified.
+5. Thank you. Wait for the agent to close politely, then tap End Call.
 
-Important: after the booking is verified, if you speak again the agent reads the details back again and the booking panel flips back to Not booked yet. So the Thank you line from the first draft of the script is dropped. End the call the moment you see Booking verified on screen.
+The closing now works. After Booking verified, the agent answers Thank you with a polite closing and the booking panel stays on the verified receipt. It does not read the details back again. This was fixed and tested after the first check.
 
 What the agent should say at each step:
 
@@ -35,6 +35,7 @@ What the agent should say at each step:
 2. After line 2: Dr Sharma 10:00 baje free hain. Aapka naam aur phone number bata dijiye.
 3. After line 3: Confirm kar leti hoon. 2026-12-05, 10:00, Dr Sharma, naam Rahul, number 9876543210. Ye sahi hai?
 4. After line 4: Booking verified. Aapki appointment 2026-12-05 subah 10:00 Dr Sharma se confirm hai. Booking id APT, then the id. Dhanyavaad!
+5. After line 5: the agent closes politely. The booking panel stays on the verified receipt.
 
 The exact booking id will be different in your recording. That is correct. The receipt is real only if the id on screen matches a real row in the database, which it will when the call runs in real mode.
 
@@ -51,8 +52,7 @@ Keep the full dashboard on screen the whole time, so the judges can see the brai
 
 1. Health shows ok false: the key is missing in backend/.env. Add it and restart the server.
 2. Agent says the slot is not free: the 10:00 slot is already booked. Stop, check the slots link in section 1, and only record when 10:00 is free again.
-3. Agent repeats the read back after Booking verified: you spoke after the booking. End the call at once instead, and record again from the start.
-4. Mic does not listen: check Chrome mic permission, reload the page, and start the call again.
+3. Mic does not listen: check Chrome mic permission, reload the page, and start the call again.
 
 ## 5. After recording
 

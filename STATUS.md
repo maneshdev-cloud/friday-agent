@@ -2,6 +2,11 @@
 
 Checked Fri 4 Dec 2026, afternoon IST. Build folder: friday-agent. Deadline given for this check: tonight 23:59 IST.
 
+## Fixed after this check
+
+1. Post booking Thank you bug is FIXED. The agent no longer re-reads the details after Booking verified. A regression run after the fix (full demo script plus Thank you, mock mode) ended with the agent closing politely ("Dhanyavaad! Aur kuch chahiye? Nahi to aapka din shubh ho.") and the booking staying verified with receipt APT-86AE1B, db_verified true. It never flipped back to pending. The fix is in backend/main.py (a call level verified flag that keeps the panel on the verified receipt and routes post booking speech to a closing) and backend/llm.py (a BOOKED_ALREADY mock reply). The test booking was deleted after the run, so the demo slot is free again. DEMO_NOTES.md now restores the Thank you line and the closing.
+2. Code is pushed to GitHub maneshdev-cloud/friday-agent, branch main, commit 40125af288f157938e6597231e224699d363c31d. All 17 files are in the repo. The README on GitHub now starts with backend/.venv/bin/python -m uvicorn (the working form).
+
 ## What works
 
 All of this was seen live in this check, not assumed.
@@ -19,8 +24,7 @@ All of this was seen live in this check, not assumed.
 ## What does not work, or is not verified
 
 1. Real Gemini live call: NOT verified. No key was available to this check, and no key was used, borrowed or invented. MJ must put his own key in backend/.env and record in real mode. The live call, the real voice timing, and PREEMPTIVE_GENERATION=true are all untested until he does that.
-2. After Booking verified, if the caller speaks again, the agent reads the details back again and the booking event flips back to pending with no receipt. Seen live in the mock run on the Thank you line: the agent repeated "Confirm kar leti hoon..." instead of the closing line from the spec script, and the booking panel would flip back to Not booked yet. No code was changed for this. The demo notes work around it: MJ must tap End Call the moment Booking verified appears, and say nothing more after it.
-3. The 500 query suite from the spec checklist was NOT run in this check. It lives with the old repo, which this check did not touch. The evals endpoint in this repo passed 10 out of 10, but that is not the same as the 500 query suite.
+2. The 500 query suite from the spec checklist was NOT run in this check. It lives with the old repo, which this check did not touch. The evals endpoint in this repo passed 10 out of 10, but that is not the same as the 500 query suite.
 4. Real browser voice was NOT verified. The WebSocket contract, the transcript events, and the frontend dedupe code were all verified, but no live Chrome run with mic and speech recognition was done in this check. MJ will be the first to run the real browser call, in the demo recording.
 5. Small environment quirk, not a code bug: the direct backend/.venv/bin/uvicorn file does not start, because its first line still points at the old veridesk-friday folder path. Use backend/.venv/bin/python -m uvicorn instead. The same applies to pytest: use backend/.venv/bin/python -m pytest. The demo notes use the working form.
 
