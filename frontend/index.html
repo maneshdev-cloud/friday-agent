@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriDesk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <h1>VeriDesk &mdash; Friday Brain</h1>
+    <p class="subtitle">AI voice agent for clinic appointment booking</p>
+  </header>
+
+  <section class="panel status-panel" aria-label="Call status">
+    <h2>Status</h2>
+    <div id="statusLine" class="status-line status-ready">Ready for a call.</div>
+    <p id="statusDetail" class="status-detail">No call is active right now.</p>
+  </section>
+
+  <section class="panel transcript-panel" aria-label="Live transcript">
+    <h2>Live transcript</h2>
+    <div id="transcript" class="transcript">
+      <p class="idle-note">No active call.</p>
+    </div>
+  </section>
+
+  <section class="panel booking-panel" aria-label="Booking">
+    <h2>Booking</h2>
+    <dl id="bookingDetails" class="booking-details">
+      <div><dt>Doctor</dt><dd id="bookingDoctor">Not booked yet.</dd></div>
+      <div><dt>Date</dt><dd id="bookingDate">Not booked yet.</dd></div>
+      <div><dt>Time</dt><dd id="bookingTime">Not booked yet.</dd></div>
+      <div><dt>Name</dt><dd id="bookingName">Not booked yet.</dd></div>
+      <div><dt>Phone</dt><dd id="bookingPhone">Not booked yet.</dd></div>
+    </dl>
+    <p id="bookingReceipt" class="booking-receipt">Not booked yet.</p>
+  </section>
+
+  <section class="controls" aria-label="Call controls">
+    <button id="startCallBtn" type="button">Start Call</button>
+    <button id="endCallBtn" type="button" disabled>End Call</button>
+    <button id="micBtn" type="button" class="mic-btn" disabled>Start listening</button>
+  </section>
+
+  <p class="note">Needs Chrome and microphone permission. The mic button listens to you and the agent answers by voice.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
